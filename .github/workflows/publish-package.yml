@@ -3,6 +3,7 @@ name: Publish package to npmjs
 on:
   release:
     types: [published]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -19,6 +20,6 @@ jobs:
       - name: Publish
         run: |
           yarn
-          yarn publish
+          npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
