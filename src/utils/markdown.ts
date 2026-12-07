@@ -278,7 +278,10 @@ const toHastProcessor = unified()
           const styles: string[] = [];
           node.alt?.split(' ').forEach((word) => {
             const s = word.split(':');
-            if (s.length !== 2) {
+            if (
+              s.length !== 2 ||
+              !/^(?:--[\w-]+|-?[_a-zA-Z][\w-]*)$/.test(s[0])
+            ) {
               alts.push(word);
             } else {
               if (s[0] === 'w') {
